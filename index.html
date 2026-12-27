@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Book - Shop Order App</title>
     
-    <!-- PWA Manifest & Icon Links -->
+    <!-- PWA Manifest Link & Theme Color -->
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icon.png">
-    <link rel="apple-touch-icon" href="icon.png">
     <meta name="theme-color" content="#047857">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icon-512.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +34,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen pb-[55vh]">
 
-    <!-- Top Header (Scrolls away with page content for full screen view) -->
+    <!-- Top Header -->
     <header class="bg-emerald-700 text-white shadow-md">
         <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2.5 min-w-0">
@@ -50,17 +51,14 @@
 
             <!-- Right Header Actions: API Key Button & Clear Button -->
             <div class="flex items-center space-x-2 shrink-0">
-                <!-- API Key Icon Button -->
-                <button type="button" id="apiKeyHeaderBtn" onclick="openApiKeyModal()" title="Set API Key"
+                <button type="button" id="apiKeyHeaderBtn" onclick="openApiKeyModal()" title="Password Settings"
                     class="relative bg-emerald-800 hover:bg-emerald-900 p-2 rounded-lg transition active:scale-95 flex items-center justify-center border border-emerald-600/60 cursor-pointer">
                     <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
                     </svg>
-                    <!-- Status Indicator Dot -->
                     <span id="apiKeyStatusDot" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-emerald-700"></span>
                 </button>
 
-                <!-- Clear All Button -->
                 <button type="button" onclick="resetAll()" class="text-xs bg-emerald-800 hover:bg-emerald-900 px-3 py-2 rounded-lg font-medium transition active:scale-95 border border-emerald-600/60 cursor-pointer">
                     Clear
                 </button>
@@ -68,28 +66,24 @@
         </div>
     </header>
 
-    <!-- API Key Setup Modal -->
+    <!-- Password Settings Modal -->
     <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden animate-fade-in">
-            <div class="bg-emerald-700 text-white px-5 py-4 flex items-center justify-between">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden animate-fade-in">
+            <div class="bg-emerald-700 text-white px-5 py-3.5 flex items-center justify-between">
                 <div class="flex items-center space-x-2">
                     <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
                     </svg>
-                    <h3 class="font-bold text-base">Gemini API Key Settings</h3>
+                    <h3 class="font-bold text-base">Password Settings</h3>
                 </div>
                 <button type="button" onclick="closeApiKeyModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none">&times;</button>
             </div>
 
             <div class="p-5 space-y-4">
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    Enter your <strong>Google Gemini API Key</strong> below to scan all files seamlessly. It will be saved locally in your browser.
-                </p>
-
                 <div>
-                    <label for="apiKeyInput" class="block text-xs font-bold text-slate-700 mb-1.5">API Key</label>
+                    <label for="apiKeyInput" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
                     <div class="relative">
-                        <input type="password" id="apiKeyInput" placeholder="AIzaSy..." 
+                        <input type="password" id="apiKeyInput" placeholder="Enter password" 
                             class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-16 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         <button type="button" onclick="toggleApiKeyVisibility()" id="toggleKeyVisBtn"
                             class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 px-2 py-1 rounded bg-emerald-50">
@@ -98,18 +92,18 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 gap-2">
+                <div class="flex items-center justify-between pt-1 gap-2">
                     <button type="button" onclick="clearSavedApiKey()" 
-                        class="text-xs text-red-600 hover:bg-red-50 px-3 py-2.5 rounded-xl font-semibold transition">
-                        Remove Key
+                        class="text-xs text-red-600 hover:bg-red-50 px-3 py-2 rounded-xl font-semibold transition">
+                        Remove
                     </button>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="closeApiKeyModal()" 
-                            class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-bold transition">
+                            class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl font-bold transition">
                             Cancel
                         </button>
                         <button type="button" onclick="saveApiKey()" 
-                            class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl font-bold shadow-sm transition">
+                            class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 rounded-xl font-bold shadow-sm transition">
                             Save
                         </button>
                     </div>
@@ -138,10 +132,8 @@
             </div>
             <p class="text-xs text-slate-500 mb-4">Select one or more order book page images to scan together.</p>
 
-            <!-- Hidden Multiple File Input -->
             <input type="file" id="galleryInput" accept="image/*" multiple class="hidden" onchange="handlePagesSelected(event)">
 
-            <!-- Single Clean Upload Area -->
             <button type="button" onclick="document.getElementById('galleryInput').click()" 
                 class="w-full flex flex-col items-center justify-center py-6 px-4 bg-gradient-to-b from-emerald-50/80 to-teal-50/50 hover:from-emerald-100/80 hover:to-teal-100/60 active:scale-[0.99] text-emerald-900 border-2 border-dashed border-emerald-300 rounded-2xl transition cursor-pointer group">
                 <div class="bg-white p-3 rounded-2xl shadow-xs mb-2.5 group-hover:scale-105 transition">
@@ -153,15 +145,163 @@
                 <span class="text-xs text-emerald-600 mt-0.5">Add multiple pages at once</span>
             </button>
 
-            <!-- Selected Pages Queue -->
             <div id="pagesQueueWrapper" class="hidden mt-4 bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                 <div class="flex items-center justify-between mb-2.5">
                     <span id="pagesCountLabel" class="text-xs font-bold text-slate-700">Selected Pages (0)</span>
                     <button type="button" onclick="clearPages()" class="text-[11px] text-red-600 hover:underline font-semibold">Clear Pages</button>
                 </div>
 
-                <!-- Horizontal Thumbnails -->
                 <div id="pagesThumbnails" class="flex gap-2.5 overflow-x-auto pb-2"></div>
 
-                <!-- Scan All Pages Button -->
-                <button type="button" id="
+                <button type="button" id="scanAllBtn" 
+                    class="mt-3 w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 text-sm transition cursor-pointer select-none">
+                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span id="scanAllBtnText" class="pointer-events-none">Scan All Pages</span>
+                </button>
+
+                <div id="scanningProgressBox" class="hidden mt-3 bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+                    <div class="flex items-center justify-center gap-2 text-amber-800 font-bold text-xs mb-1.5">
+                        <svg class="animate-spin h-4 w-4 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="scanningProgressText">Scanning pages simultaneously...</span>
+                    </div>
+                    <div class="w-full bg-amber-200 rounded-full h-1.5">
+                        <div id="scanningProgressBar" class="bg-amber-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Direct Scanned Output & Editable Result -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-800 flex items-center">
+                    <span class="bg-emerald-100 text-emerald-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 font-bold">2</span>
+                    Scanned Output
+                </h2>
+                <span class="text-[11px] text-slate-400">Editable text</span>
+            </div>
+            
+            <textarea id="finalOutputTextarea" rows="16" 
+                placeholder="*Shop Name*&#10;──────────&#10;1. Item One&#10;2. Item Two&#10;━━━━━━━━━━━━━━&#10;*Second Shop*&#10;──────────&#10;1. Item One&#10;2. Item Two"
+                class="w-full min-h-[380px] bg-slate-50 border border-slate-200 rounded-xl p-4 pb-24 text-sm text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition font-normal resize-y scroll-mt-4"></textarea>
+        </section>
+
+        <!-- Step 3: Saved Orders History -->
+        <section id="savedHistorySection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 hidden">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                    </svg>
+                    Saved Orders
+                </h2>
+                <button type="button" onclick="clearSavedHistory()" class="text-[11px] text-slate-400 hover:text-red-600 font-medium">Clear History</button>
+            </div>
+            <div id="savedHistoryList" class="space-y-2.5"></div>
+        </section>
+
+    </main>
+
+    <!-- Sticky Bottom Copy All & Save Bar -->
+    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t border-slate-200 p-3.5 shadow-lg z-30">
+        <div class="max-w-lg mx-auto">
+            <button type="button" onclick="copyAllAndSave()" 
+                class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl shadow-md flex items-center justify-center gap-2 text-base transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                </svg>
+                <span>Copy All & Save</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let shopSections = [];
+        let uploadedPages = [];
+        let savedOrders = [];
+        const defaultRuntimeApiKey = "";
+        let userApiKey = "";
+
+        function loadStoredApiKey() {
+            try {
+                const stored = localStorage.getItem('gemini_order_book_api_key');
+                if (stored && stored.trim()) {
+                    userApiKey = stored.trim();
+                }
+            } catch (e) {}
+            updateApiKeyIndicator();
+        }
+
+        function getActiveApiKey() {
+            return userApiKey || defaultRuntimeApiKey;
+        }
+
+        function updateApiKeyIndicator() {
+            const dot = document.getElementById('apiKeyStatusDot');
+            if (!dot) return;
+            if (userApiKey) {
+                dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-emerald-700';
+            } else {
+                dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-emerald-700';
+            }
+        }
+
+        function openApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            const input = document.getElementById('apiKeyInput');
+            if (input) {
+                input.value = userApiKey || '';
+                input.type = 'password';
+                document.getElementById('toggleKeyVisBtn').textContent = 'Show';
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('apiKeyInput');
+            const btn = document.getElementById('toggleKeyVisBtn');
+            if (!input || !btn) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('apiKeyInput');
+            if (!input) return;
+            const trimmed = input.value.trim();
+
+            if (!trimmed) {
+                showToast('Please enter a valid password.', 'error');
+                return;
+            }
+
+            userApiKey = trimmed;
+            try {
+                localStorage.setItem('gemini_order_book_api_key', userApiKey);
+            } catch (e) {}
+
+            updateApiKeyIndicator();
+            closeApiKeyModal();
+            showToast('Password saved successfully!');
+        }
+
+        function clearSavedApiKey
