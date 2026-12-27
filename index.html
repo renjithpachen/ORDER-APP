@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Book - Shop Order App</title>
+    
+    <!-- PWA Manifest & Icon Links -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#047857">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -458,7 +465,7 @@
 
                         const dataUrl = canvas.toDataURL('image/jpeg', quality);
                         const base64Data = dataUrl.split(',')[1];
-                        resolve({ dataUrl, base64Data, mimeType: 'image/jpeg' });
+                        resolve({ dataUrl, base64Data, mimeType: 'image/jpeg' };
                     };
                     img.onerror = reject;
                     img.src = event.target.result;
